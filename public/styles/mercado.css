@@ -247,19 +247,6 @@ body.mercado-body {
   line-height: 1;
 }
 
-.panel-close {
-  display: none;
-  width: 34px;
-  height: 34px;
-  padding: 0;
-  border: 0;
-  background: transparent;
-  color: var(--gris4);
-  font-size: 24px;
-  line-height: 1;
-  cursor: pointer;
-}
-
 .table-help {
   margin: var(--space-2) 0 var(--space-4);
   color: var(--gris4);
@@ -355,11 +342,6 @@ body.mercado-body {
   margin: 0 auto var(--space-4);
   background: var(--gris3);
   border-radius: 999px;
-}
-
-.panel-footer {
-  display: none;
-  margin-top: var(--space-4);
 }
 
 /* Selección */
@@ -791,7 +773,7 @@ body.mercado-body {
     left: 0;
     right: 0;
     bottom: 0;
-    z-index: 20;
+    z-index: 10000;
     display: flex;
     flex-direction: column;
     height: 100dvh;
@@ -870,19 +852,6 @@ body.mercado-body {
     white-space: nowrap;
   }
 
-  .sheet-expand {
-    flex: none;
-    padding: 7px 11px;
-    border: 0;
-    background: var(--gris1);
-    color: var(--negro);
-    font-size: 12px;
-    cursor: pointer;
-  }
-
-  .sheet-expand:hover {
-    background: var(--verde);
-  }
 
   .sheet-scroll {
     display: block;
@@ -920,19 +889,7 @@ body.mercado-body {
     display: none;
   }
 
-  .panel-close {
-    display: grid;
-    place-items: center;
-  }
 
-  .panel-footer {
-    display: block;
-    position: sticky;
-    bottom: calc(-1 * env(safe-area-inset-bottom));
-    padding-top: var(--space-3);
-    padding-bottom: env(safe-area-inset-bottom);
-    background: var(--blanco);
-  }
 
   .reservations {
     margin-top: var(--space-4);

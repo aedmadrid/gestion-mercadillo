@@ -510,14 +510,10 @@ function renderTablePanel(): void {
     <div class="panel-handle" aria-hidden="true"></div>
     <div class="table-panel-head">
       <h3 class="table-title">Mesa ${table.mesa}</h3>
-      <button class="panel-close" type="button" data-close-panel aria-label="Cerrar">×</button>
     </div>
     <p class="table-help">Marca los turnos que quieras. Puedes compartir la mesa.</p>
     <div class="mesa-rows">${sideHtml}</div>
     <p class="table-note">Máximo dos medias mesas. La mañana termina a las 15:00.</p>
-    <div class="panel-footer">
-      <button class="btn btn-primary" type="button" data-close-panel>Listo</button>
-    </div>
   `;
 }
 
@@ -528,11 +524,6 @@ function setSheet(next: "peek" | "half" | "full"): void {
   side.classList.remove("sheet-peek", "sheet-half", "sheet-full", "is-dragging");
   side.classList.add(`sheet-${next}`);
   side.style.transform = "";
-  const expand = $("[data-sheet-expand]");
-  if (expand) {
-    expand.textContent =
-      next === "full" ? "Cerrar" : next === "half" ? "Ver todo" : "Ver opciones";
-  }
 }
 
 function openTable(mesa: number): void {
@@ -937,7 +928,6 @@ function layoutForViewport(): void {
 function initSheet(): void {
   const side = $("[data-sheet]");
   const grabber = $("[data-sheet-grabber]");
-  const expand = $("[data-sheet-expand]");
   if (!side || !grabber) return;
 
   let startY = 0;
@@ -1003,12 +993,6 @@ function initSheet(): void {
     );
   });
 
-  expand?.addEventListener("click", () => {
-    setSheet(
-      sheetState === "peek" ? "half" : sheetState === "half" ? "full" : "peek",
-    );
-  });
-
   window.addEventListener("resize", () => {
     if (!isMobile()) {
       side.classList.remove("sheet-peek", "sheet-half", "sheet-full", "is-dragging");
@@ -1037,11 +1021,6 @@ function bind(): void {
     const target = event.target;
     if (!(target instanceof Element)) return;
 
-    const close = target.closest("[data-close-panel]");
-    if (close) {
-      closePanel();
-      return;
-    }
     const remover = target.closest<HTMLElement>("[data-remove-spot]");
     if (remover) {
       const spotId = remover.dataset.removeSpot;
