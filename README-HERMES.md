@@ -174,7 +174,28 @@ ASO.app lo lee dentro del webview y oculta compartir y/o añadir a VerificASO.
 `no-actions` oculta los dos. El botón de atrás sigue igual. Esta app ya lo
 lleva.
 
-## 12. Notas
+## 12. Auto-deploy con webhook de GitHub
+
+El repo es **público** (`aedmadrid/gestion-mercadillo`): la org tiene las deploy
+keys desactivadas y Coolify solo clona repos privados con deploy key o GitHub
+App. Si algún día se quiere privado, hay que activar deploy keys en la org
+(Settings → Repository policies) y cambiar el servicio a *deploy key*.
+
+- Webhook de GitHub → `https://coolify.aedm.org.es/webhooks/source/github/events/manual`
+  (evento `push`, `application/json`). El secreto vive en el webhook de GitHub y
+  en el *manual webhook secret* del servicio de Coolify; **no** va en el repo.
+- Cada `git push` a `main` despliega solo (el deployment aparece con
+  `is_webhook: true`).
+- El contenedor se sirve a través del proxy de Coolify: el túnel `COOLIFY`
+  enruta `gestiona-mercadillo.aedm.org.es` → `http://coolify-proxy:80`, y el
+  fqdn del servicio está en **http** a propósito (con https, Traefik redirige a
+  https y se entra en bucle detrás de Cloudflare). El TLS lo pone Cloudflare.
+- Healthcheck del servicio: `GET http://127.0.0.1:4321/api/health`. Tiene que
+  ser `127.0.0.1`, no `localhost`: Astro escucha solo IPv4 y `localhost`
+  resuelve a `::1` dentro del contenedor (el healthcheck falla y Coolify hace
+  rollback).
+
+## 13. Notas
 
 - Node 22 es obligatorio (`node:sqlite`).
 - El Dockerfile compila con Bun y ejecuta con Node (`dist/server/entry.mjs`).
