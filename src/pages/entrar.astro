@@ -12,6 +12,7 @@ const next = safeNext(Astro.url.searchParams.get("next")) ?? "/";
   title="Verificar"
   description="Entrada con VerificASO mediante OAuth público (PKCE S256)."
 >
+  <meta slot="head" name="aso-app" content="no-share no-add" />
   <main class="page">
     <h1 class="page-title">Verificar</h1>
     <p class="text-muted lead">

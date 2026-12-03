@@ -25,6 +25,7 @@ import {
 } from "../lib/mercado";
 import {
   consumeAppToken,
+  isAppEnvironment,
   logout,
   startLogin,
   storedToken,
@@ -161,6 +162,39 @@ async function api<T>(path: string, init: RequestInit = {}): Promise<T> {
 
 let redirecting = false;
 
+/** Móvil real, no el webview de ASO.app ni un portátil con ventana estrecha. */
+function isMobileBrowser(): boolean {
+  const ua = navigator.userAgent || "";
+  if (/Android|iPhone|iPad|iPod/i.test(ua)) return true;
+  // iPadOS 13+ se presenta como Macintosh.
+  return /Macintosh/i.test(ua) && navigator.maxTouchPoints > 1;
+}
+
+/**
+ * Intenta abrir ASO.app desde un navegador móvil. No hay botón: se lanza un
+ * iframe oculto con el scheme `asoapp://` y, si el sistema lo ignora, la
+ * página sigue su curso (login de VerificASO) al cabo de un instante.
+ */
+function tryOpenAsoApp(): boolean {
+  if (isAppEnvironment() || !isMobileBrowser()) return false;
+  try {
+    if (sessionStorage.getItem("gm_open_app") === "1") return false;
+    sessionStorage.setItem("gm_open_app", "1");
+  } catch {
+    /* almacenamiento bloqueado */
+  }
+  try {
+    const frame = document.createElement("iframe");
+    frame.style.display = "none";
+    frame.src = "asoapp://";
+    document.body.appendChild(frame);
+    window.setTimeout(() => frame.remove(), 900);
+    return true;
+  } catch {
+    return false;
+  }
+}
+
 function goToLogin(): void {
   if (redirecting) return;
   redirecting = true;
@@ -182,6 +216,13 @@ function goToLogin(): void {
     sessionStorage.setItem(key, String(Date.now()));
   } catch {
     /* noop */
+  }
+
+  if (tryOpenAsoApp()) {
+    window.setTimeout(() => {
+      if (!storedToken()) void startLogin(undefined, "/");
+    }, 900);
+    return;
   }
   void startLogin(undefined, "/");
 }

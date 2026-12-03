@@ -150,7 +150,19 @@ docker compose up --build
 # http://localhost:4321
 ```
 
-## 10. Notas
+## 10. Tag para el chrome de ASO.app
+
+En el `<head>` de la web:
+
+```html
+<meta name="aso-app" content="no-share no-add" />
+```
+
+ASO.app lo lee dentro del webview y oculta compartir y/o añadir a VerificASO.
+`no-actions` oculta los dos. El botón de atrás sigue igual. Esta app ya lo
+lleva.
+
+## 11. Notas
 
 - Node 22 es obligatorio (`node:sqlite`).
 - El Dockerfile compila con Bun y ejecuta con Node (`dist/server/entry.mjs`).

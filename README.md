@@ -154,8 +154,29 @@ esos valores y el SVG.
 - **Plano**: el SVG lleva las fuentes de la casa incrustadas en base64 para que
   las etiquetas se vean igual aunque el SVG se cargue como imagen en Leaflet.
 
+## Chrome de ASO.app (tag en el `<head>`)
+
+Para que ASO.app no muestre los botones de **compartir** y **añadir a
+VerificASO** al abrir esta web en su visor (`EmptyDefaultView`), la página
+incluye:
+
+```html
+<meta name="aso-app" content="no-share no-add" />
+```
+
+- `no-share`: oculta compartir.
+- `no-add`: oculta añadir a VerificASO.
+- `no-actions`: oculta los dos.
+- El botón de **atrás** no se toca.
+
+Cualquier web de la casa puede usar el mismo tag. Si no está, ASO.app mantiene
+el comportamiento de siempre.
+
 ## Notas
 
+- En un navegador móvil, si no hay sesión, la app intenta abrir ASO.app con el
+  scheme `asoapp://` (sin botón visible). Si el sistema no lo abre, a los
+  ~900 ms sigue con el login de VerificASO.
 - No hay cookies de sesión ni datos privados en el HTML del servidor.
 - El token nunca se guarda en el servidor; solo se usa para validar la petición
   y para guardar el enlace en VerificASO.
