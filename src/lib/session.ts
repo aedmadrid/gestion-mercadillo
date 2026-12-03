@@ -36,6 +36,8 @@ export function isAppEnvironment(): boolean {
   try {
     const query = new URLSearchParams(window.location.search || "");
     if (query.get("app") === "1" || query.get("app_token")) return true;
+    // El webview de ASO.app manda este UA incluso si el enlace no trae ?app=1.
+    if (/ASO\.app 2/i.test(navigator.userAgent || "")) return true;
     return Boolean(
       (window as unknown as { ReactNativeWebView?: unknown }).ReactNativeWebView,
     );
