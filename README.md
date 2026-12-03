@@ -174,9 +174,13 @@ el comportamiento de siempre.
 
 ## Notas
 
-- En un navegador móvil, si no hay sesión, la app intenta abrir ASO.app con el
-  scheme `asoapp://` (sin botón visible). Si el sistema no lo abre, a los
+- En un navegador móvil, si no hay sesión, la app intenta abrir **la misma web
+  dentro de ASO.app** con `asoapp://web?url=<url>` (sin botón visible). ASO.app
+  la carga en su visor con `app_token`. Si el sistema no abre la app, a los
   ~900 ms sigue con el login de VerificASO.
+- Dentro del visor de ASO.app, si no llega token, no se lanza el OAuth (evita
+  el bucle de redirecciones): se pide cerrar y volver a abrir el mercadillo
+  desde ASO.app.
 - No hay cookies de sesión ni datos privados en el HTML del servidor.
 - El token nunca se guarda en el servidor; solo se usa para validar la petición
   y para guardar el enlace en VerificASO.

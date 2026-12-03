@@ -150,7 +150,19 @@ docker compose up --build
 # http://localhost:4321
 ```
 
-## 10. Tag para el chrome de ASO.app
+## 10. Deep link a la misma web dentro de ASO.app
+
+En móvil, si se abre la web en un navegador y no hay sesión, la app intenta:
+
+```text
+asoapp://web?url=https%3A%2F%2Fgestiona-mercadillo.aedm.org.es%2F
+```
+
+ASO.app tiene una ruta `/web` que redirige a su visor interno
+(`EmptyDefaultView`) con `sessionUrl`, así que la web se abre dentro de la app
+con `?app=1&app_token=…`. Si no hay app instalada, se sigue con el login web.
+
+## 11. Tag para el chrome de ASO.app
 
 En el `<head>` de la web:
 
@@ -162,7 +174,7 @@ ASO.app lo lee dentro del webview y oculta compartir y/o añadir a VerificASO.
 `no-actions` oculta los dos. El botón de atrás sigue igual. Esta app ya lo
 lleva.
 
-## 11. Notas
+## 12. Notas
 
 - Node 22 es obligatorio (`node:sqlite`).
 - El Dockerfile compila con Bun y ejecuta con Node (`dist/server/entry.mjs`).

@@ -184,9 +184,10 @@ function tryOpenAsoApp(): boolean {
     /* almacenamiento bloqueado */
   }
   try {
+    const target = `${window.location.origin}${window.location.pathname}`;
     const frame = document.createElement("iframe");
     frame.style.display = "none";
-    frame.src = "asoapp://";
+    frame.src = `asoapp://web?url=${encodeURIComponent(target)}`;
     document.body.appendChild(frame);
     window.setTimeout(() => frame.remove(), 900);
     return true;
@@ -216,6 +217,16 @@ function goToLogin(): void {
     sessionStorage.setItem(key, String(Date.now()));
   } catch {
     /* noop */
+  }
+
+  // Dentro del webview de ASO.app no se lanza el OAuth: eso era lo que podía
+  // acabar en un bucle de redirecciones. Si el puente no trajo token, se pide
+  // volver a abrir la app (la OTA añade `app_token` a esta web).
+  if (isAppEnvironment()) {
+    showError(
+      "No hemos podido recuperar tu sesión. Cierra esta pantalla y vuelve a abrir el mercadillo desde ASO.app.",
+    );
+    return;
   }
 
   if (tryOpenAsoApp()) {

@@ -21,6 +21,9 @@ de `aso-app`), desplegada en Coolify.
   redirige otra vez al login.
 - **Máximo 2 medias mesas** por persona (dos `spotId`, con sus turnos). Se
   valida en cliente y en `POST /api/reserve`.
+- **Móvil sin sesión**: se intenta abrir la misma web dentro de ASO.app con
+  `asoapp://web?url=…`. Dentro del visor, si no llega token, no se lanza OAuth:
+  se muestra un aviso para volver a abrirla desde ASO.app.
 - **Sesión**: OAuth público de VerificASO con PKCE S256. Token en
   `localStorage` (`aedm_token`) y `Authorization: Bearer` en las APIs. Si se
   abre desde ASO.app, `?app_token=` se consume en cliente. No hay cookies de
