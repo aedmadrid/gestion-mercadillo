@@ -369,7 +369,10 @@ function createMap(): void {
 
   const fit = () => {
     if (!map) return;
-    map.fitBounds(content, { padding: [8, 8], animate: false });
+    map.fitBounds(content, {
+      padding: isMobile() ? [0, 0] : [8, 8],
+      animate: false,
+    });
   };
   fit();
   setTimeout(() => map?.invalidateSize(), 80);

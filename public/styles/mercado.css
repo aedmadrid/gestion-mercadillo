@@ -738,9 +738,18 @@
     gap: var(--space-4);
   }
 
+  .map-column {
+    margin-inline: calc(-1 * var(--space-4));
+  }
+
   .map {
     height: 360px;
     min-height: 300px;
+  }
+
+  .map-legend,
+  .map-hint {
+    padding-inline: var(--space-4);
   }
 
   .side {
