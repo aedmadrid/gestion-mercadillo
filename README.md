@@ -1,7 +1,7 @@
 # gestion-mercadillo
 
 Mini web app de la AEDM para que cada persona elija dónde poner su mesa en el
-mercadillo. Se entra con **VerificASO** (OAuth público con PKCE) y, si se abre
+mercadillo. La pantalla se llama **«Mesas del mercadillo»**. Se entra con **VerificASO** (OAuth público con PKCE) y, si se abre
 desde **ASO.app**, la sesión viaja en `?app_token=`.
 
 - **Web:** https://gestiona-mercadillo.aedm.org.es
@@ -10,6 +10,10 @@ desde **ASO.app**, la sesión viaja en `?app_token=`.
 - **Estilo:** el de la casa (aso-portal / ASO.app): botones verdes planos, sin
   bordes negros, sin minitítulos en mayúsculas y con la banda de la AEDM en la
   web. En `?app=1` no se muestra ni la banda ni el menú de perfil.
+- **Móvil:** plano fijo a pantalla completa y **bottom sheet** de 3 estados
+  (peek / half / full) para las opciones, como el editor de horarios. Al tocar
+  una mesa, la hoja sube a `half`. En `?app=1` no hay título: todo el fondo es
+  mapa.
 - **Entrada:** sin sesión no hay pantalla intermedia: se redirige directamente
   al login de VerificASO. Si se abre desde ASO.app, el token viaja en
   `?app_token=` y no hay que entrar de nuevo.

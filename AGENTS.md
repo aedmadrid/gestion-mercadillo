@@ -24,6 +24,9 @@ de `aso-app`), desplegada en Coolify.
 - **Móvil sin sesión**: se intenta abrir la misma web dentro de ASO.app con
   `asoapp://web?url=…`. Dentro del visor, si no llega token, no se lanza OAuth:
   se muestra un aviso para volver a abrirla desde ASO.app.
+- **Móvil**: mapa fijo a pantalla completa y bottom sheet de 3 estados
+  (peek/half/full) con las opciones. Al tocar una mesa, la hoja sube a `half`.
+  En `?app=1` no se pinta el título: todo el fondo es mapa.
 - **Sesión**: OAuth público de VerificASO con PKCE S256. Token en
   `localStorage` (`aedm_token`) y `Authorization: Bearer` en las APIs. Si se
   abre desde ASO.app, `?app_token=` se consume en cliente. No hay cookies de

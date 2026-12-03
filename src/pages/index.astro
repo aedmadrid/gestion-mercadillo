@@ -5,7 +5,8 @@ const isApp = Astro.locals.isApp;
 ---
 
 <Layout
-  title="Mercadillo"
+  title="Mesas del mercadillo"
+  class="mercado-body"
   description="Elige tu mesa en el mercadillo de la ESD. Identifícate con VerificASO y reserva tu mitad y tus turnos."
 >
   <meta slot="head" name="aso-app" content="no-share no-add" />
@@ -13,12 +14,8 @@ const isApp = Astro.locals.isApp;
 
   <main class="page mercado-page">
     <header class="mercado-head">
-      <div>
-        <h1 class="mercado-title">Elige tu mesa</h1>
-      </div>
+      <h1 class="mercado-title">Mesas del mercadillo</h1>
     </header>
-
-
 
     <section class="loading" data-loading>
       <span class="spinner" role="status" aria-label="Cargando el mercadillo"></span>
@@ -78,44 +75,86 @@ const isApp = Astro.locals.isApp;
           </p>
         </div>
 
-        <aside class="side">
-          <section class="side-block side-block--first">
-            <h2 class="side-title">Seleccionar mesas</h2>
-            <p class="side-help">
-              Toca una mesa en el plano y marca los turnos que quieras.
-              Puedes elegir hasta dos medias mesas.
-            </p>
-            <div class="table-panel" data-table-panel></div>
-          </section>
+        <aside class="side sheet-peek" data-sheet>
+          <div
+            class="sheet-grabber"
+            data-sheet-grabber
+            role="button"
+            tabindex="0"
+            aria-label="Arrastrar el panel de opciones"
+          >
+            <span></span>
+          </div>
 
-          <section class="side-block" data-selection-block hidden>
-            <h2 class="subhead">Tu selección</h2>
-            <div class="selection-list" data-selection-list></div>
-          </section>
-
-          <section class="side-block" data-user-block hidden></section>
-
-          <section class="side-block reserve-block">
-            <button class="btn btn-primary" type="button" data-reserve disabled>
-              Reservar
+          <div class="sheet-summary">
+            <div class="sheet-summary-text">
+              <strong data-sheet-title>Tu reserva</strong>
+              <span data-sheet-count>Elige una mesa en el plano</span>
+            </div>
+            <button class="sheet-expand" type="button" data-sheet-expand>
+              Ver opciones
             </button>
-            <p class="status" data-reserve-status>
-              Elige una mesa y marca sus turnos.
-            </p>
-            <button class="link-button" type="button" data-cancel hidden>
-              Liberar mi mesa
-            </button>
-          </section>
+          </div>
+
+          <div class="sheet-scroll" data-sheet-scroll>
+            <div class="sheet-legend">
+              <span class="legend-item">
+                <i class="legend-dot legend-dot--free"></i> Disponible
+              </span>
+              <span class="legend-item">
+                <i class="legend-dot legend-dot--manana"></i> Hasta las 15:00
+              </span>
+              <span class="legend-item">
+                <i class="legend-dot legend-dot--tarde"></i> Desde las 15:00
+              </span>
+              <span class="legend-item">
+                <i class="legend-dot legend-dot--ocupado"></i> Ocupada
+              </span>
+              <span class="legend-item">
+                <i class="legend-dot legend-dot--mine"></i> Tu mesa
+              </span>
+            </div>
+
+            <section class="side-block side-block--first">
+              <h2 class="side-title">Seleccionar mesas</h2>
+              <p class="side-help">
+                Toca una mesa en el plano y marca los turnos que quieras.
+                Puedes elegir hasta dos medias mesas.
+              </p>
+              <div class="table-panel" data-table-panel></div>
+            </section>
+
+            <section class="side-block" data-selection-block hidden>
+              <h2 class="subhead">Tu selección</h2>
+              <div class="selection-list" data-selection-list></div>
+            </section>
+
+            <section class="side-block" data-user-block hidden></section>
+
+            <section class="side-block reserve-block">
+              <button class="btn btn-primary" type="button" data-reserve disabled>
+                Reservar
+              </button>
+              <p class="status" data-reserve-status>
+                Elige una mesa y marca sus turnos.
+              </p>
+              <button class="link-button" type="button" data-cancel hidden>
+                Liberar mi mesa
+              </button>
+            </section>
+          </div>
         </aside>
       </div>
 
-      <section class="reservations" aria-labelledby="reservas-titulo">
-        <div class="section-head">
-          <h2 id="reservas-titulo">Quién ya tiene mesa</h2>
-          <span class="count" data-reservations-count></span>
-        </div>
-        <div class="reservations-list" data-reservations-list></div>
-      </section>
+      <div data-reservations-home>
+        <section class="reservations" aria-labelledby="reservas-titulo">
+          <div class="section-head">
+            <h2 id="reservas-titulo">Quién ya tiene mesa</h2>
+            <span class="count" data-reservations-count></span>
+          </div>
+          <div class="reservations-list" data-reservations-list></div>
+        </section>
+      </div>
     </section>
 
     <noscript>
@@ -125,13 +164,12 @@ const isApp = Astro.locals.isApp;
     </noscript>
   </main>
 
-  <div class="panel-backdrop" data-panel-backdrop hidden></div>
   <div class="toast" data-toast hidden role="status" aria-live="polite"></div>
 
   <script
     is:inline
     src="/verificaso-autolink.js"
-    data-verificaso-titulo="Mercadillo · Elige tu mesa"
+    data-verificaso-titulo="Mesas del mercadillo"
   ></script>
 </Layout>
 

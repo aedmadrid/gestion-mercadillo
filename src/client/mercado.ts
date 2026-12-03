@@ -63,7 +63,7 @@ let saving = false;
 let firstLoad = true;
 let map: L.Map | null = null;
 let layers = new Map<string, SpotLayer>();
-let mobilePanelOpen = false;
+let sheetState: "peek" | "half" | "full" = "peek";
 let pollTimer = 0;
 let toastTimer = 0;
 
@@ -521,26 +521,40 @@ function renderTablePanel(): void {
   `;
 }
 
+function setSheet(next: "peek" | "half" | "full"): void {
+  const side = $("[data-sheet]");
+  if (!side) return;
+  sheetState = next;
+  side.classList.remove("sheet-peek", "sheet-half", "sheet-full", "is-dragging");
+  side.classList.add(`sheet-${next}`);
+  side.style.transform = "";
+  const expand = $("[data-sheet-expand]");
+  if (expand) {
+    expand.textContent =
+      next === "full" ? "Cerrar" : next === "half" ? "Ver todo" : "Ver opciones";
+  }
+}
+
 function openTable(mesa: number): void {
   for (const entry of layers.values()) entry.marker.closeTooltip();
   activeMesa = mesa;
   renderTablePanel();
   updateMapLayers();
   if (isMobile()) {
-    mobilePanelOpen = true;
-    $("[data-table-panel]")?.classList.add("is-open");
-    $("[data-panel-backdrop]")?.removeAttribute("hidden");
-    document.body.classList.add("panel-open");
+    if (sheetState === "peek") setSheet("half");
+    window.setTimeout(() => {
+      $("[data-table-panel]")?.scrollIntoView({
+        behavior: "smooth",
+        block: "start",
+      });
+    }, 90);
   } else {
     $("[data-table-panel]")?.scrollIntoView({ behavior: "smooth", block: "nearest" });
   }
 }
 
 function closePanel(): void {
-  mobilePanelOpen = false;
-  $("[data-table-panel]")?.classList.remove("is-open");
-  $("[data-panel-backdrop]")?.setAttribute("hidden", "");
-  document.body.classList.remove("panel-open");
+  if (isMobile()) setSheet("peek");
 }
 
 /* ── Selección, usuario y reservas ──────────────────────────────────────── */
@@ -728,6 +742,16 @@ function updateReserve(): void {
     cancel.disabled = saving;
   }
 
+  const sheetCount = $("[data-sheet-count]");
+  if (sheetCount) {
+    const halves = selected.size;
+    const turns = slots.length;
+    sheetCount.textContent =
+      halves === 0
+        ? "Elige una mesa en el plano"
+        : `${halves} media${halves === 1 ? "" : "s"} mesa${halves === 1 ? "" : "s"} · ${turns} turno${turns === 1 ? "" : "s"}`;
+  }
+
   if (!status) return;
   if (saving) status.textContent = "Guardando tu reserva…";
   else if (dirty && has) status.textContent = "Tienes cambios sin guardar.";
@@ -896,9 +920,110 @@ async function refresh(): Promise<void> {
 
 /* ── Arranque ───────────────────────────────────────────────────────────── */
 
+
+function layoutForViewport(): void {
+  const reservations = $(".reservations");
+  const home = $("[data-reservations-home]");
+  const scroll = $("[data-sheet-scroll]");
+  if (!reservations || !home || !scroll) return;
+
+  if (isMobile()) {
+    if (reservations.parentElement !== scroll) scroll.appendChild(reservations);
+  } else if (reservations.parentElement !== home) {
+    home.appendChild(reservations);
+  }
+}
+
+function initSheet(): void {
+  const side = $("[data-sheet]");
+  const grabber = $("[data-sheet-grabber]");
+  const expand = $("[data-sheet-expand]");
+  if (!side || !grabber) return;
+
+  let startY = 0;
+  let startTop = 0;
+  let dragging = false;
+  let moved = false;
+
+  const snapTops = () => {
+    const h = window.innerHeight;
+    return { peek: h - 150, half: h * 0.45, full: 8 };
+  };
+
+  const nearest = (top: number): "peek" | "half" | "full" => {
+    const snaps = snapTops();
+    return (Object.keys(snaps) as Array<"peek" | "half" | "full">).reduce(
+      (best, key) =>
+        Math.abs(snaps[key] - top) < Math.abs(snaps[best] - top) ? key : best,
+      "peek",
+    );
+  };
+
+  grabber.addEventListener("pointerdown", (event) => {
+    if (!isMobile()) return;
+    event.preventDefault();
+    grabber.setPointerCapture(event.pointerId);
+    dragging = true;
+    moved = false;
+    startY = event.clientY;
+    startTop = side.getBoundingClientRect().top;
+    side.classList.add("is-dragging");
+  });
+
+  grabber.addEventListener("pointermove", (event) => {
+    if (!dragging) return;
+    const dy = event.clientY - startY;
+    if (Math.abs(dy) > 4) moved = true;
+    const top = Math.max(8, Math.min(window.innerHeight - 150, startTop + dy));
+    side.style.transform = `translateY(${top}px)`;
+  });
+
+  const finish = () => {
+    if (!dragging) return;
+    dragging = false;
+    side.classList.remove("is-dragging");
+    const top = side.getBoundingClientRect().top;
+    side.style.transform = "";
+    if (!moved) {
+      setSheet(
+        sheetState === "peek" ? "half" : sheetState === "half" ? "full" : "peek",
+      );
+      return;
+    }
+    setSheet(nearest(top));
+  };
+
+  grabber.addEventListener("pointerup", finish);
+  grabber.addEventListener("pointercancel", finish);
+  grabber.addEventListener("keydown", (event) => {
+    if (event.key !== "Enter" && event.key !== " ") return;
+    event.preventDefault();
+    setSheet(
+      sheetState === "peek" ? "half" : sheetState === "half" ? "full" : "peek",
+    );
+  });
+
+  expand?.addEventListener("click", () => {
+    setSheet(
+      sheetState === "peek" ? "half" : sheetState === "half" ? "full" : "peek",
+    );
+  });
+
+  window.addEventListener("resize", () => {
+    if (!isMobile()) {
+      side.classList.remove("sheet-peek", "sheet-half", "sheet-full", "is-dragging");
+      side.style.transform = "";
+    }
+    layoutForViewport();
+    map?.invalidateSize();
+  });
+}
+
 function bind(): void {
   consumeAppToken();
   token = storedToken();
+  layoutForViewport();
+  initSheet();
 
   $("[data-login]")?.addEventListener("click", () => {
     void startLogin(undefined, "/");
@@ -917,11 +1042,6 @@ function bind(): void {
       closePanel();
       return;
     }
-    if (target.closest("[data-panel-backdrop]")) {
-      closePanel();
-      return;
-    }
-
     const remover = target.closest<HTMLElement>("[data-remove-spot]");
     if (remover) {
       const spotId = remover.dataset.removeSpot;
@@ -956,7 +1076,9 @@ function bind(): void {
   });
 
   document.addEventListener("keydown", (event) => {
-    if (event.key === "Escape" && mobilePanelOpen) closePanel();
+    if (event.key === "Escape" && isMobile() && sheetState !== "peek") {
+      setSheet("peek");
+    }
   });
 
   window.addEventListener("aedm:session", () => {
