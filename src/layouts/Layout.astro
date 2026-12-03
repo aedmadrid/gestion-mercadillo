@@ -1,0 +1,388 @@
+---
+/**
+ * Layout base de las mini web apps de la AEDM.
+ *
+ * Copia el esqueleto de aso-portal (`/Users/lucaspeinado/Git/aso-portal`):
+ * una sola columna `.page`, sin cabecera ni footer propios, tipografías de la
+ * casa, botones verdes planos y el modo app (`?app=1`) resuelto desde el
+ * servidor y en cliente.
+ *
+ * La sesión NO es una sesión de servidor: es el OAuth público de VerificASO
+ * con PKCE. El token vive en localStorage y viaja como `Authorization: Bearer`.
+ * Si la app viene de ASO.app, el layout consume `?app_token=` en cliente.
+ */
+interface Props {
+  title?: string;
+  description?: string;
+  class?: string;
+}
+
+const {
+  title = "AEDM",
+  description = "Mini web app de la AEDM.",
+  class: className,
+} = Astro.props;
+
+const isApp =
+  Astro.locals.isApp || Astro.url.searchParams.get("app") === "1";
+const bodyClass = [isApp ? "in-app" : "", className].filter(Boolean).join(" ");
+---
+
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <meta name="description" content={description} />
+    <meta name="color-scheme" content="light" />
+    <meta name="theme-color" content="#fdfdfd" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="preload" href="/fonts/StickNoBills-VariableFont_wght.ttf" as="font" type="font/ttf" crossorigin />
+    <link rel="preload" href="/fonts/SchibstedGrotesk-VariableFont_wght.ttf" as="font" type="font/ttf" crossorigin />
+    <link rel="stylesheet" href="/styles/global.css" />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&display=swap"
+    />
+    <title>{title} · AEDM</title>
+    <slot name="head" />
+  </head>
+  <body class={bodyClass}>
+    {
+      !isApp && (
+        <a
+          class="aedm-band"
+          href="https://aedm.org.es/"
+          target="_blank"
+          rel="noopener"
+          aria-label="Asociación de estudiantes de diseño de Madrid"
+        >
+          <img src="/banda/aso.jpg" alt="Asociación de estudiantes de diseño de Madrid" />
+          <img src="/banda/aedm.jpg" alt="Este sitio es parte de la AEDM" />
+        </a>
+      )
+    }
+
+    {
+      !isApp && (
+        <div class="user-menu" data-user-menu hidden>
+          <button
+            class="user-menu-trigger"
+            type="button"
+            data-user-menu-toggle
+            aria-label="Tu cuenta"
+            aria-haspopup="menu"
+            aria-expanded="false"
+          >
+            <span class="user-menu-avatar" data-user-avatar aria-hidden="true">·</span>
+          </button>
+          <div class="user-menu-panel" data-user-menu-panel role="menu" hidden>
+            <p class="user-menu-name" data-user-name></p>
+            <a href="https://verificaso.aedm.org.es/" target="_blank" rel="noopener" role="menuitem">
+              Ir a VerificASO
+            </a>
+            <a href="https://verificaso.aedm.org.es/perfil" target="_blank" rel="noopener" role="menuitem">
+              Editar perfil
+            </a>
+            <button type="button" data-user-logout role="menuitem">Cerrar sesión</button>
+          </div>
+        </div>
+      )
+    }
+    {
+      !isApp && (
+        <a class="user-menu-login" data-user-login href="/entrar?next=/" hidden>
+          Entrar
+        </a>
+      )
+    }
+
+    <slot />
+
+    <style is:global>
+      .user-menu {
+        position: absolute;
+        top: calc(16px + env(safe-area-inset-top));
+        right: 16px;
+        z-index: 60;
+      }
+      .user-menu-trigger {
+        display: block;
+        width: 40px;
+        height: 40px;
+        padding: 0;
+        border: 0;
+        background: transparent;
+        cursor: pointer;
+      }
+      .user-menu-avatar {
+        display: grid;
+        place-items: center;
+        width: 40px;
+        height: 40px;
+        overflow: hidden;
+        border-radius: 25%;
+        corner-shape: squircle;
+        background: #f5d3b3;
+        color: var(--negro);
+        font-family: var(--font-display);
+        font-size: 18px;
+        line-height: 1;
+      }
+      .user-menu-avatar img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+      .user-menu-panel {
+        position: absolute;
+        top: calc(100% + 6px);
+        right: 0;
+        min-width: 190px;
+        padding: 6px 0;
+        background: var(--blanco);
+        box-shadow: 0 10px 30px rgba(4, 4, 6, 0.16);
+      }
+      .user-menu-panel[hidden] {
+        display: none;
+      }
+      .user-menu-name {
+        margin: 0;
+        padding: 8px 14px 10px;
+        color: var(--gris4);
+        font-size: 12px;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+      .user-menu-panel a,
+      .user-menu-panel button {
+        display: block;
+        width: 100%;
+        padding: 9px 14px;
+        border: 0;
+        background: transparent;
+        color: var(--negro);
+        font: inherit;
+        font-size: 14px;
+        text-align: left;
+        text-decoration: none;
+        cursor: pointer;
+      }
+      .user-menu-panel a:hover,
+      .user-menu-panel button:hover {
+        background: var(--gris1);
+      }
+      .user-menu-login {
+        position: absolute;
+        top: calc(18px + env(safe-area-inset-top));
+        right: 16px;
+        z-index: 60;
+        font-size: 14px;
+        text-decoration: underline;
+        text-underline-offset: 3px;
+      }
+    </style>
+
+    {
+      !isApp && (
+        <div id="cookie-banner" role="dialog" aria-live="polite">
+          <p>
+            Este sitio web utiliza cookies para mejorar la experiencia. Al
+            continuar navegando, aceptas nuestra{" "}
+            <a href="https://aedm.org.es/privacidad/" target="_blank" rel="noopener">
+              política de privacidad
+            </a>
+            .
+          </p>
+          <button id="cookie-accept" type="button">Aceptar</button>
+        </div>
+      )
+    }
+
+
+    <style is:global>
+      /* Banda superior de la AEDM (la misma que en biiunguere.aedm.org.es).
+         Solo fuera del webview de ASO.app. */
+      body:not(.in-app) {
+        padding-top: 40px;
+      }
+      .aedm-band {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        z-index: 9999;
+        display: flex;
+        align-items: stretch;
+        justify-content: space-between;
+        height: 40px;
+        background: #000;
+      }
+      .aedm-band img {
+        display: block;
+        height: 40px;
+        width: auto;
+        max-width: 50%;
+        object-fit: contain;
+      }
+      .aedm-band img:first-child {
+        object-position: left center;
+      }
+      .aedm-band img:last-child {
+        object-position: right center;
+      }
+      .user-menu {
+        top: calc(56px + env(safe-area-inset-top));
+      }
+      .user-menu-login {
+        top: calc(58px + env(safe-area-inset-top));
+      }
+    </style>
+    <style is:global>
+      #cookie-banner {
+        display: none;
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        z-index: 99999;
+        background: #2b373b;
+        color: #fff;
+        padding: 14px 20px;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        flex-wrap: wrap;
+      }
+      #cookie-banner p {
+        margin: 0;
+        font-size: 14px;
+        color: #fff;
+        flex: 1;
+      }
+      #cookie-banner a {
+        color: var(--verde);
+      }
+      #cookie-accept {
+        background: var(--verde);
+        color: #000;
+        border: none;
+        padding: 8px 18px;
+        font-size: 14px;
+        cursor: pointer;
+        white-space: nowrap;
+        flex-shrink: 0;
+      }
+      #cookie-accept:hover {
+        opacity: 0.85;
+      }
+    </style>
+
+    <script>
+      import "../lib/app-mode";
+
+
+      import { consumeAppToken, isAppEnvironment, logout, storedToken } from "../lib/session";
+
+      const userMenu = document.querySelector<HTMLElement>("[data-user-menu]");
+      const userLogin = document.querySelector<HTMLElement>("[data-user-login]");
+      const userToggle = document.querySelector<HTMLElement>("[data-user-menu-toggle]");
+      const userPanel = document.querySelector<HTMLElement>("[data-user-menu-panel]");
+      const userAvatar = document.querySelector<HTMLElement>("[data-user-avatar]");
+      const userName = document.querySelector<HTMLElement>("[data-user-name]");
+
+      function cerrarMenu(): void {
+        if (!userPanel || !userToggle) return;
+        userPanel.hidden = true;
+        userToggle.setAttribute("aria-expanded", "false");
+      }
+
+      async function cargarMenu(): Promise<void> {
+        if (!userMenu || !userLogin) return;
+        if (isAppEnvironment()) {
+          userMenu.hidden = true;
+          userLogin.hidden = true;
+          return;
+        }
+        const token = storedToken();
+        if (!token) {
+          userMenu.hidden = true;
+          userLogin.hidden = false;
+          return;
+        }
+        userLogin.hidden = true;
+        try {
+          const res = await fetch("https://verificaso.aedm.org.es/api/oauth/userinfo", {
+            headers: { Authorization: `Bearer ${token}` },
+          });
+          if (!res.ok) throw new Error("sin sesión");
+          const data = (await res.json()) as {
+            nombre?: string;
+            apellido?: string;
+            username?: string;
+            nua?: string;
+            picture?: string;
+          };
+          const nombre = [data.nombre, data.apellido].filter(Boolean).join(" ").trim();
+          if (userName) {
+            userName.textContent = nombre || (data.username ? `@${data.username}` : "");
+          }
+          if (userAvatar) {
+            const letra = (nombre || data.username || "?").trim().charAt(0).toUpperCase();
+            userAvatar.innerHTML = "";
+            userAvatar.textContent = letra;
+            if (data.picture) {
+              const img = document.createElement("img");
+              img.src = data.picture;
+              img.alt = "";
+              img.addEventListener("error", () => img.remove());
+              userAvatar.textContent = "";
+              userAvatar.appendChild(img);
+            }
+          }
+          userMenu.hidden = false;
+        } catch {
+          userMenu.hidden = true;
+          userLogin.hidden = false;
+        }
+      }
+
+      userToggle?.addEventListener("click", (event) => {
+        event.stopPropagation();
+        if (!userPanel || !userToggle) return;
+        const abrir = userPanel.hidden;
+        userPanel.hidden = !abrir;
+        userToggle.setAttribute("aria-expanded", String(abrir));
+      });
+      document.addEventListener("click", (event) => {
+        if (!userPanel || userPanel.hidden) return;
+        if (event.target instanceof Node && userPanel.contains(event.target)) return;
+        cerrarMenu();
+      });
+      document.addEventListener("keydown", (event) => {
+        if (event.key === "Escape") cerrarMenu();
+      });
+      document.querySelector("[data-user-logout]")?.addEventListener("click", () => {
+        logout();
+        window.location.assign("/");
+      });
+      window.addEventListener("aedm:session", () => void cargarMenu());
+      void cargarMenu();
+
+      // Banner de cookies: el mismo comportamiento y texto que VerificASO.
+      const banner = document.getElementById("cookie-banner");
+      const accept = document.getElementById("cookie-accept");
+      if (!localStorage.getItem("cookies_accepted") && banner) {
+        banner.style.display = "flex";
+      }
+      accept?.addEventListener("click", () => {
+        localStorage.setItem("cookies_accepted", "true");
+        if (banner) banner.style.display = "none";
+      });
+    </script>
+  </body>
+</html>

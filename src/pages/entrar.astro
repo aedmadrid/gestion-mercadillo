@@ -1,0 +1,135 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Button from "../components/Button.astro";
+import SesionRequerida from "../components/SesionRequerida.astro";
+import { safeNext } from "../lib/safe-next";
+
+const isApp = Astro.locals.isApp;
+const next = safeNext(Astro.url.searchParams.get("next")) ?? "/";
+---
+
+<Layout
+  title="Verificar"
+  description="Entrada con VerificASO mediante OAuth público (PKCE S256)."
+>
+  <main class="page">
+    <h1 class="page-title">Verificar</h1>
+    <p class="text-muted lead">
+      Es necesario que verifiques que eres parte de la ESD para continuar.
+      VerificASO te identifica con tu cuenta de la escuela.
+    </p>
+
+    {
+      isApp ? (
+        <SesionRequerida detalle="Dentro de ASO.app no se pide la contraseña: la app abre la mini web con tu sesión de VerificASO. Vuelve a ASO.app y ábrela desde allí." />
+      ) : (
+        <div class="btn-stack">
+          <Button
+            variante="primario"
+            class="left"
+            data-entrar-verificaso
+            data-next={next}
+          >
+            <span class="material-symbols-outlined" aria-hidden="true">
+              account_circle
+            </span>
+            <p>Entrar con VerificASO</p>
+          </Button>
+
+          <a class="btn btn-outline" href="https://aedm.org.es/privacidad/" target="_blank" rel="noopener">
+            <span class="material-symbols-outlined" aria-hidden="true">
+              shield
+            </span>
+            <p>Privacidad y cookies</p>
+          </a>
+
+          <p class="text-muted note" data-ya-sesion hidden>
+            Ya hay una sesión guardada en este navegador.
+            <a href={next}>Continuar</a>.
+          </p>
+        </div>
+      )
+    }
+
+    <details class="help">
+      <summary>
+        <span class="material-symbols-outlined" aria-hidden="true">help</span>
+        ¿Necesitas ayuda?
+      </summary>
+      <p class="text-muted">
+        Si no puedes verificarte como estudiante de la ESD, escríbenos y lo
+        miramos.
+      </p>
+      <a
+        class="btn btn-outline"
+        href="https://wa.me/34644004234?text=%E2%80%8E%20%C2%A1Hola!%20Tengo%20problemas%20para%20verificar%20que%20estudio%20en%20la%20ESDMadrid%20desde%20VerificASO."
+        target="_blank"
+        rel="noopener"
+      >
+        Contactar
+      </a>
+    </details>
+  </main>
+</Layout>
+
+<script>
+  import { startLogin, storedToken } from "../lib/session";
+
+  const boton = document.querySelector<HTMLElement>("[data-entrar-verificaso]");
+  if (boton && boton.dataset.vinculado !== "1") {
+    boton.dataset.vinculado = "1";
+    boton.addEventListener("click", (event) => {
+      event.preventDefault();
+      const next = boton.dataset.next || "/";
+      void startLogin(undefined, next);
+    });
+  }
+
+  const yaSesion = document.querySelector<HTMLElement>("[data-ya-sesion]");
+  if (yaSesion) yaSesion.hidden = !storedToken();
+</script>
+
+<style>
+  .lead {
+    margin-bottom: var(--space-8);
+    line-height: 1.5;
+  }
+
+  .btn.left {
+    flex-direction: row-reverse;
+    justify-content: space-between;
+  }
+
+  .btn.left p {
+    margin: 0;
+  }
+
+  .note {
+    margin-top: var(--space-3);
+    font-size: var(--text-sm);
+  }
+
+  .help {
+    margin-top: var(--space-8);
+  }
+
+  .help summary {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    cursor: pointer;
+    list-style: none;
+  }
+
+  .help summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .help p {
+    margin: var(--space-3) 0;
+  }
+
+  .help .btn {
+    width: auto;
+  }
+</style>

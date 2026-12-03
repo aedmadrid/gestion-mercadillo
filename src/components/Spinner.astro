@@ -1,0 +1,19 @@
+---
+interface Props {
+  etiqueta?: string;
+  tamano?: number;
+  class?: string;
+}
+
+const { etiqueta = "Cargando", tamano, class: className } = Astro.props;
+const estilo = tamano ? `width:${tamano}px;height:${tamano}px` : "";
+---
+
+<span
+  class:list={["spinner", className]}
+  style={estilo}
+  role="status"
+  aria-label={etiqueta}
+>
+  <span class="sr-only">{etiqueta}</span>
+</span>

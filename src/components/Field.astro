@@ -1,0 +1,90 @@
+---
+type TipoInput =
+  | "text"
+  | "email"
+  | "password"
+  | "tel"
+  | "url"
+  | "search"
+  | "number"
+  | "date"
+  | "time"
+  | "datetime-local"
+  | "month"
+  | "week"
+  | "color"
+  | "file"
+  | "hidden";
+
+interface Props {
+  label: string;
+  name: string;
+  id?: string;
+  type?: TipoInput;
+  value?: string;
+  placeholder?: string;
+  error?: string;
+  hint?: string;
+  required?: boolean;
+  disabled?: boolean;
+  autocomplete?: string;
+  inputmode?: "none" | "text" | "email" | "tel" | "url" | "numeric" | "decimal" | "search";
+  class?: string;
+}
+
+const {
+  label,
+  name,
+  id = name,
+  type = "text",
+  value,
+  placeholder,
+  error,
+  hint,
+  required = false,
+  disabled = false,
+  autocomplete,
+  inputmode,
+  class: className,
+} = Astro.props;
+
+const descripcionId = `${id}-descripcion`;
+const descripcion = error || hint;
+---
+
+<div class:list={["field", className]}>
+  <label class="field-label" for={id}>
+    {label}
+    {required && <span aria-hidden="true"> *</span>}
+  </label>
+  <input
+    id={id}
+    name={name}
+    type={type}
+    value={value}
+    placeholder={placeholder}
+    required={required}
+    disabled={disabled}
+    autocomplete={autocomplete}
+    inputmode={inputmode}
+    aria-invalid={error ? "true" : undefined}
+    aria-describedby={descripcion ? descripcionId : undefined}
+  />
+  {
+    descripcion && (
+      <p
+        id={descripcionId}
+        class:list={["field-help", { "field-error": Boolean(error) }]}
+        role={error ? "alert" : undefined}
+      >
+        {descripcion}
+      </p>
+    )
+  }
+</div>
+
+<style>
+  .field-error {
+    color: var(--rojo);
+  }
+</style>

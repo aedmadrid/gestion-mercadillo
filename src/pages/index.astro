@@ -1,0 +1,139 @@
+---
+import Layout from "../layouts/Layout.astro";
+
+const isApp = Astro.locals.isApp;
+---
+
+<Layout
+  title="Mercadillo"
+  description="Elige tu mesa en el mercadillo de la ESD. Identifícate con VerificASO y reserva tu mitad y tus turnos."
+>
+  <link slot="head" rel="stylesheet" href="/styles/mercado.css" />
+
+  <main class="page mercado-page">
+    <header class="mercado-head">
+      <div>
+        <h1 class="mercado-title">Elige tu mesa</h1>
+      </div>
+    </header>
+
+
+
+    <section class="loading" data-loading>
+      <span class="spinner" role="status" aria-label="Cargando el mercadillo"></span>
+      <p class="text-muted">Cargando el plano y las mesas…</p>
+    </section>
+
+    <section class="error-box" data-error hidden>
+      <span class="material-symbols-outlined" aria-hidden="true">error</span>
+      <h2 class="error-title">No se pudo cargar el mercadillo</h2>
+      <p class="error-text" data-error-text>
+        Revisa tu conexión e inténtalo de nuevo.
+      </p>
+      <button class="btn btn-primary" type="button" data-retry>
+        Reintentar
+      </button>
+    </section>
+
+    <section class="mercado" data-mercado hidden>
+      <div class="mercado-layout">
+        <div class="map-column">
+          <div class="map-card">
+            <div
+              id="map"
+              class="map"
+              role="application"
+              aria-label="Plano interactivo del mercadillo"
+            ></div>
+            <div class="map-tools" aria-label="Controles del plano">
+              <button class="map-btn" type="button" data-zoom-in aria-label="Acercar">
+                +
+              </button>
+              <button class="map-btn" type="button" data-zoom-out aria-label="Alejar">
+                −
+              </button>
+            </div>
+            <div class="map-legend">
+              <span class="legend-item">
+                <i class="legend-dot legend-dot--free"></i> Disponible
+              </span>
+              <span class="legend-item">
+                <i class="legend-dot legend-dot--manana"></i> Hasta las 15:00
+              </span>
+              <span class="legend-item">
+                <i class="legend-dot legend-dot--tarde"></i> Desde las 15:00
+              </span>
+              <span class="legend-item">
+                <i class="legend-dot legend-dot--ocupado"></i> Ocupada
+              </span>
+              <span class="legend-item">
+                <i class="legend-dot legend-dot--mine"></i> Tu mesa
+              </span>
+            </div>
+          </div>
+          <p class="map-hint">
+            Toca una mesa del plano para ver sus turnos. Puedes ampliar con dos
+            dedos o con los botones.
+          </p>
+        </div>
+
+        <aside class="side">
+          <section class="side-block side-block--first">
+            <h2 class="side-title">Seleccionar mesas</h2>
+            <p class="side-help">
+              Toca una mesa en el plano y marca los turnos que quieras.
+              Puedes elegir hasta dos medias mesas.
+            </p>
+            <div class="table-panel" data-table-panel></div>
+          </section>
+
+          <section class="side-block" data-selection-block hidden>
+            <h2 class="subhead">Tu selección</h2>
+            <div class="selection-list" data-selection-list></div>
+          </section>
+
+          <section class="side-block" data-user-block hidden></section>
+
+          <section class="side-block reserve-block">
+            <button class="btn btn-primary" type="button" data-reserve disabled>
+              Reservar
+            </button>
+            <p class="status" data-reserve-status>
+              Elige una mesa y marca sus turnos.
+            </p>
+            <button class="link-button" type="button" data-cancel hidden>
+              Liberar mi mesa
+            </button>
+          </section>
+        </aside>
+      </div>
+
+      <section class="reservations" aria-labelledby="reservas-titulo">
+        <div class="section-head">
+          <h2 id="reservas-titulo">Quién ya tiene mesa</h2>
+          <span class="count" data-reservations-count></span>
+        </div>
+        <div class="reservations-list" data-reservations-list></div>
+      </section>
+    </section>
+
+    <noscript>
+      <p class="text-muted">
+        Para elegir tu mesa necesitas activar JavaScript en el navegador.
+      </p>
+    </noscript>
+  </main>
+
+  <div class="panel-backdrop" data-panel-backdrop hidden></div>
+  <div class="toast" data-toast hidden role="status" aria-live="polite"></div>
+
+  <script
+    is:inline
+    src="/verificaso-autolink.js"
+    data-verificaso-titulo="Mercadillo · Elige tu mesa"
+  ></script>
+</Layout>
+
+<script>
+  import "../client/mercado";
+</script>

@@ -1,0 +1,87 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import Spinner from "../../components/Spinner.astro";
+import Button from "../../components/Button.astro";
+---
+
+<Layout title="Entrando" description="Vuelta del OAuth de VerificASO.">
+  <main class="page">
+    <h1 class="page-title">Entrando</h1>
+
+    <div class="estado" data-callback-cargando>
+      <Spinner etiqueta="Comprobando la sesión" tamano={28} />
+      <p class="text-muted">Comprobando tu sesión con VerificASO…</p>
+    </div>
+
+    <div class="estado" data-callback-error hidden>
+      <span class="material-symbols-outlined error-icono" aria-hidden="true">
+        error
+      </span>
+      <p class="error" data-callback-mensaje role="alert"></p>
+      <div class="btn-stack">
+        <Button variante="primario" data-reintentar>
+          <span class="material-symbols-outlined" aria-hidden="true">refresh</span>
+          Intentar de nuevo
+        </Button>
+        <Button variante="fantasma" href="/">Volver al inicio</Button>
+      </div>
+    </div>
+  </main>
+</Layout>
+
+<script>
+  import { messageForError } from "../../lib/api";
+  import {
+    completeOAuthIfPresent,
+    startLogin,
+    takeLoginNext,
+  } from "../../lib/session";
+
+  const cargando = document.querySelector<HTMLElement>("[data-callback-cargando]");
+  const cajaError = document.querySelector<HTMLElement>("[data-callback-error]");
+  const mensaje = document.querySelector<HTMLElement>("[data-callback-mensaje]");
+  const reintentar = document.querySelector<HTMLElement>("[data-reintentar]");
+
+  function mostrarError(texto: string): void {
+    if (cargando) cargando.hidden = true;
+    if (cajaError) cajaError.hidden = false;
+    if (mensaje) mensaje.textContent = texto;
+  }
+
+  void (async () => {
+    try {
+      const token = await completeOAuthIfPresent();
+      if (!token) {
+        mostrarError(
+          "No hay ningún código de VerificASO que canjear. Vuelve a entrar desde la página de acceso.",
+        );
+        return;
+      }
+      window.location.replace(takeLoginNext());
+    } catch (error) {
+      mostrarError(messageForError(error));
+    }
+  })();
+
+  reintentar?.addEventListener("click", () => {
+    void startLogin();
+  });
+</script>
+
+<style>
+  .estado {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-4);
+  }
+
+  .error-icono {
+    font-size: 32px;
+    color: var(--rojo);
+  }
+
+  .error {
+    color: var(--rojo);
+  }
+</style>

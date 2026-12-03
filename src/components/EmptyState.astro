@@ -1,0 +1,24 @@
+---
+interface Props {
+  titulo?: string;
+  descripcion?: string;
+  class?: string;
+}
+
+const {
+  titulo = "Nada por aquí",
+  descripcion = "Todavía no hay contenido que mostrar.",
+  class: className,
+} = Astro.props;
+---
+
+<div class:list={["empty-state", className]}>
+  <div class="empty-state-mark" aria-hidden="true">○</div>
+  <div class="empty-state-text">
+    <h2>{titulo}</h2>
+    <p>{descripcion}</p>
+  </div>
+  <div class="empty-state-actions">
+    <slot />
+  </div>
+</div>

@@ -1,0 +1,15 @@
+---
+/**
+ * Envuelve chrome exclusivo de la web (administración, cerrar sesión, enlaces
+ * "volver al inicio"...). En modo app no se renderiza y, si una navegación SPA
+ * activa el modo app después, la clase `solo-web` lo oculta.
+ */
+interface Props {
+  class?: string;
+}
+
+const { class: className } = Astro.props;
+const isApp = Astro.locals.isApp;
+---
+
+{!isApp && <div class:list={["solo-web", className]}><slot /></div>}

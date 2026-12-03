@@ -1,0 +1,47 @@
+---
+import SesionRequerida from "./SesionRequerida.astro";
+
+/**
+ * Puerta de contenido privado SIN sesión de servidor.
+ *
+ * El servidor no puede leer `localStorage`, así que el contenido se renderiza
+ * oculto y el script decide: con token se muestra; sin token, la tarjeta de
+ * entrada. Los datos privados reales deben venir de la API (Bearer), nunca
+ * incrustados en el HTML.
+ */
+interface Props {
+  detalle?: string;
+}
+
+const { detalle } = Astro.props;
+const next = Astro.url.pathname;
+---
+
+<div data-sesion-gate>
+  <div data-sesion-contenido hidden>
+    <slot />
+  </div>
+  <div data-sesion-bloqueo hidden>
+    <SesionRequerida detalle={detalle} next={next} />
+  </div>
+</div>
+
+<script>
+  import { consumeAppToken, storedToken } from "../lib/session";
+
+  function aplicarSesion(): void {
+    const haySesion = Boolean(storedToken());
+    document.querySelectorAll<HTMLElement>("[data-sesion-gate]").forEach((gate) => {
+      const contenido = gate.querySelector<HTMLElement>("[data-sesion-contenido]");
+      const bloqueo = gate.querySelector<HTMLElement>("[data-sesion-bloqueo]");
+      if (contenido) contenido.hidden = !haySesion;
+      if (bloqueo) bloqueo.hidden = haySesion;
+    });
+  }
+
+  consumeAppToken();
+  aplicarSesion();
+  document.addEventListener("astro:page-load", aplicarSesion);
+  window.addEventListener("aedm:session", aplicarSesion);
+  window.addEventListener("storage", aplicarSesion);
+</script>

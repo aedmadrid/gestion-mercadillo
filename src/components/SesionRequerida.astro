@@ -1,0 +1,67 @@
+---
+interface Props {
+  detalle?: string;
+  next?: string;
+}
+
+const {
+  detalle = "Necesitamos tu identidad de la ESD para continuar. VerificASO comprueba que eres parte de la asociación.",
+  next = "/",
+} = Astro.props;
+
+const isApp = Astro.locals.isApp;
+---
+
+<section class="session">
+  <span class="material-symbols-outlined session-icon" aria-hidden="true">
+    {isApp ? "phone_iphone" : "account_circle"}
+  </span>
+  <h2>{isApp ? "Abre ASO.app" : "Entra con VerificASO"}</h2>
+  <p>{detalle}</p>
+  {
+    !isApp && (
+      <button
+        class="btn btn-primary"
+        type="button"
+        data-entrar-verificaso
+        data-next={next}
+      >
+        <span class="material-symbols-outlined" aria-hidden="true">
+          login
+        </span>
+        Entrar con VerificASO
+      </button>
+    )
+  }
+  {
+    isApp && (
+      <p class="session-note">
+        Esta mini app necesita tu sesión de VerificASO. Ábrela desde ASO.app
+        para que la sesión viaje contigo.
+      </p>
+    )
+  }
+</section>
+
+<script>
+  import { startLogin } from "../lib/session";
+
+  document
+    .querySelectorAll<HTMLElement>("[data-entrar-verificaso]")
+    .forEach((elemento) => {
+      if (elemento.dataset.vinculado === "1") return;
+      elemento.dataset.vinculado = "1";
+      elemento.addEventListener("click", (event) => {
+        event.preventDefault();
+        const next = elemento.dataset.next || "/";
+        void startLogin(undefined, next);
+      });
+    });
+</script>
+
+<style>
+  .session-note {
+    font-size: var(--text-sm);
+    color: var(--gris4);
+  }
+</style>

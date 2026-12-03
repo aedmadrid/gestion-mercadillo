@@ -1,0 +1,814 @@
+/* ── Mercadillo · estilos propios ────────────────────────────────────────
+   Menos cajas, más aire. Botones planos verdes (sin borde negro), tipografía
+   de la casa y separadores finos en vez de bloques grises. */
+
+.mercado-page {
+  width: 100%;
+  max-width: 1280px;
+  margin-inline: auto;
+  padding: var(--space-6) var(--space-6) var(--space-16);
+}
+
+.mercado-head {
+  max-width: 760px;
+  margin-bottom: var(--space-6);
+}
+
+.mercado-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(46px, 7vw, 76px);
+  font-weight: 200;
+  line-height: 0.95;
+  letter-spacing: -0.01em;
+}
+
+.mercado-sub {
+  max-width: 56ch;
+  margin: var(--space-3) 0 0;
+  color: var(--gris5);
+  font-size: var(--text-base);
+}
+
+/* ── Entrada / carga ────────────────────────────────────────────────────── */
+
+.gate {
+  display: flex;
+  justify-content: flex-start;
+  padding: var(--space-8) 0 var(--space-16);
+}
+
+.gate-card {
+  width: min(100%, 520px);
+}
+
+.gate-icon {
+  font-size: 38px;
+  color: var(--verde);
+}
+
+.gate-title {
+  margin: var(--space-3) 0 var(--space-3);
+  font-family: var(--font-display);
+  font-size: clamp(38px, 6vw, 54px);
+  font-weight: 200;
+  line-height: 1;
+}
+
+.gate-text {
+  margin: 0 0 var(--space-5);
+  color: var(--gris5);
+}
+
+.gate-note {
+  margin: var(--space-4) 0 0;
+  color: var(--gris4);
+  font-size: var(--text-sm);
+}
+
+.loading,
+.error-box {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-3);
+  padding: var(--space-6) 0;
+  border-top: 1px solid var(--gris2);
+}
+
+.error-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: var(--text-2xl);
+  font-weight: 200;
+}
+
+.error-text {
+  margin: 0;
+  color: var(--gris5);
+}
+
+/* ── Layout principal ──────────────────────────────────────────────────── */
+
+.mercado-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 360px;
+  gap: var(--space-8);
+  align-items: start;
+}
+
+.map-column {
+  min-width: 0;
+}
+
+.map-card {
+  position: relative;
+  background: var(--gris1);
+}
+
+.map {
+  width: 100%;
+  height: clamp(440px, 64vh, 700px);
+  background: var(--gris1);
+  z-index: 0;
+}
+
+.map-tools {
+  position: absolute;
+  top: var(--space-3);
+  right: var(--space-3);
+  z-index: 500;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.map-btn {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  border: 0;
+  background: var(--blanco);
+  color: var(--negro);
+  font-size: 19px;
+  line-height: 1;
+  box-shadow: 0 2px 12px rgba(4, 4, 6, 0.12);
+  cursor: pointer;
+}
+
+.map-btn:hover {
+  background: var(--verde);
+}
+
+.map-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-4);
+  margin-top: var(--space-3);
+  color: var(--gris5);
+  font-size: 11px;
+}
+
+.legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.legend-dot {
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  box-shadow: 0 0 0 2px var(--blanco), 0 1px 3px rgba(4, 4, 6, 0.18);
+}
+
+.legend-dot--free { background: var(--verde); }
+.legend-dot--manana { background: var(--azul); }
+.legend-dot--tarde { background: var(--lila); }
+.legend-dot--ocupado { background: var(--rojo); }
+.legend-dot--mine { background: var(--verde); box-shadow: 0 0 0 2px var(--blanco), 0 0 0 4px var(--verde); }
+
+.map-hint {
+  margin: var(--space-2) 0 0;
+  color: var(--gris4);
+  font-size: var(--text-xs);
+}
+
+/* ── Sidebar ────────────────────────────────────────────────────────────── */
+
+.side {
+  display: flex;
+  flex-direction: column;
+  border-left: 1px solid var(--gris2);
+  padding-left: var(--space-6);
+}
+
+.side-block {
+  padding: var(--space-5) 0;
+  border-top: 1px solid var(--gris2);
+}
+
+.side-block--first {
+  padding-top: 0;
+  border-top: 0;
+}
+
+.side-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 34px;
+  font-weight: 200;
+  line-height: 1.02;
+}
+
+.subhead {
+  margin: 0 0 var(--space-3);
+  font-family: var(--font-display);
+  font-size: 26px;
+  font-weight: 200;
+  line-height: 1.05;
+}
+
+.side-help {
+  margin: var(--space-2) 0 var(--space-4);
+  color: var(--gris5);
+  font-size: var(--text-sm);
+}
+
+.table-panel-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.table-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 40px;
+  font-weight: 200;
+  line-height: 1;
+}
+
+.panel-close {
+  display: none;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--gris4);
+  font-size: 24px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.table-help {
+  margin: var(--space-2) 0 var(--space-4);
+  color: var(--gris4);
+  font-size: var(--text-xs);
+}
+
+.mesa-rows {
+  display: flex;
+  flex-direction: column;
+}
+
+.mesa-side {
+  display: grid;
+  grid-template-columns: 34px minmax(0, 1fr);
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-3) 0;
+  border-top: 1px solid var(--gris2);
+}
+
+.mesa-side:first-child {
+  border-top: 0;
+}
+
+.mesa-side-label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: var(--text-base);
+}
+
+.mesa-side-label strong {
+  font-weight: 600;
+}
+
+.status-dot {
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  box-shadow: 0 0 0 2px var(--blanco), 0 1px 3px rgba(4, 4, 6, 0.18);
+}
+
+.mesa-side-turnos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.turno {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 12px;
+  background: var(--gris1);
+  color: var(--negro);
+  font-size: var(--text-sm);
+  cursor: pointer;
+  transition: background 120ms ease;
+}
+
+.turno:hover {
+  background: var(--gris2);
+}
+
+.turno:has(input:checked) {
+  background: var(--verde);
+}
+
+.turno input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.turno.is-disabled {
+  opacity: 0.38;
+  cursor: not-allowed;
+}
+
+.table-note {
+  margin: var(--space-3) 0 0;
+  color: var(--gris4);
+  font-size: 11px;
+}
+
+.panel-handle {
+  display: none;
+  width: 44px;
+  height: 4px;
+  margin: 0 auto var(--space-4);
+  background: var(--gris3);
+  border-radius: 999px;
+}
+
+.panel-footer {
+  display: none;
+  margin-top: var(--space-4);
+}
+
+/* Selección */
+
+.selection-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.selection-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--space-2);
+}
+
+.selection-mesa {
+  min-width: 58px;
+  color: var(--gris4);
+  font-size: var(--text-xs);
+}
+
+.selection-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+
+.slot-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--negro);
+  font-size: var(--text-sm);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+.slot-chip span {
+  color: var(--gris4);
+}
+
+.slot-chip:hover {
+  color: var(--rojo);
+}
+
+/* Usuario */
+
+.user-card {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+}
+
+.avatar {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 40px;
+  height: 40px;
+  overflow: hidden;
+  border-radius: 25%;
+  corner-shape: squircle;
+  background: #f5d3b3;
+  color: var(--negro);
+  font-weight: 600;
+}
+
+.avatar--large {
+  width: 88px;
+  height: 88px;
+  font-size: 32px;
+}
+
+.avatar img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.avatar-initial {
+  font-family: var(--font-display);
+  font-size: 1.2em;
+  line-height: 1;
+}
+
+.user-info {
+  min-width: 0;
+}
+
+.user-name {
+  margin: 0;
+  font-weight: 600;
+  font-size: 18px;
+  line-height: 1.2;
+}
+
+.user-handle {
+  margin: 0;
+  color: var(--gris4);
+  font-size: 11px;
+}
+
+.user-mesas {
+  margin: var(--space-2) 0 0;
+  color: var(--gris5);
+  font-size: var(--text-xs);
+}
+
+.perchero-line {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin-top: var(--space-3);
+  font-size: var(--text-sm);
+  cursor: pointer;
+}
+
+.perchero-line input {
+  width: 16px;
+  height: 16px;
+  accent-color: var(--verde);
+  cursor: pointer;
+}
+
+/* Reserva */
+
+.reserve-block {
+  padding-bottom: 0;
+}
+
+.status {
+  min-height: 2.6em;
+  margin: var(--space-3) 0 0;
+  color: var(--gris4);
+  font-size: 11px;
+}
+
+.link-button {
+  display: block;
+  margin-top: var(--space-2);
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--gris4);
+  font-size: var(--text-xs);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+.link-button:hover {
+  color: var(--rojo);
+}
+
+/* ── Reservas del mercadillo ───────────────────────────────────────────── */
+
+.reservations {
+  margin-top: var(--space-8);
+  padding-top: var(--space-5);
+  border-top: 1px solid var(--gris2);
+}
+
+.section-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-2);
+  margin-bottom: var(--space-3);
+}
+
+.section-head h2 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 34px;
+  font-weight: 200;
+  line-height: 1.05;
+}
+
+.count {
+  color: var(--gris4);
+  font-size: var(--text-xs);
+}
+
+.reservations-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 0 var(--space-8);
+}
+
+.reservation {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2) var(--space-4);
+  padding: var(--space-3) 0;
+  border-bottom: 1px solid var(--gris2);
+}
+
+.reservation-person {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-width: 0;
+}
+
+.reservation-person .avatar {
+  width: 32px;
+  height: 32px;
+}
+
+.reservation-name {
+  margin: 0;
+  font-size: var(--text-sm);
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.reservation-handle {
+  margin: 0;
+  color: var(--gris4);
+  font-size: 10px;
+}
+
+.reservation-slots {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px var(--space-3);
+}
+
+.slot-tag {
+  color: var(--gris5);
+  font-size: 11px;
+  white-space: nowrap;
+}
+
+.you {
+  margin-left: 4px;
+  color: var(--verde);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.perchero-badge {
+  color: var(--gris4);
+  font-size: 10px;
+}
+
+.reservations-empty {
+  grid-column: 1 / -1;
+  padding: var(--space-5) 0;
+  color: var(--gris4);
+}
+
+.reservations-empty p {
+  margin: 0 0 4px;
+}
+
+/* ── Toast ──────────────────────────────────────────────────────────────── */
+
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: calc(var(--space-6) + env(safe-area-inset-bottom));
+  z-index: 2000;
+  max-width: min(92vw, 560px);
+  padding: 12px 18px;
+  background: var(--negro);
+  color: var(--blanco);
+  font-size: var(--text-sm);
+  transform: translateX(-50%);
+}
+
+.toast[hidden] {
+  display: none;
+}
+
+/* ── Leaflet ────────────────────────────────────────────────────────────── */
+
+#map.leaflet-container {
+  background: var(--gris1);
+  font-family: var(--font-body);
+  color: var(--negro);
+}
+
+.leaflet-container a {
+  color: inherit;
+}
+
+.leaflet-image-layer {
+  image-rendering: auto;
+}
+
+.spot-marker {
+  background: transparent;
+  border: 0;
+}
+
+.spot-dot {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 16px;
+  height: 16px;
+  margin: 6px;
+  border-radius: 50%;
+  color: var(--blanco);
+  font-size: 8px;
+  font-weight: 700;
+  line-height: 1;
+  text-shadow: 0 1px 1px rgba(0, 0, 0, 0.45);
+  box-shadow: 0 0 0 3px var(--blanco), 0 1px 4px rgba(4, 4, 6, 0.2);
+  transition: transform 120ms ease, box-shadow 120ms ease;
+}
+
+.spot-dot--free { background: var(--verde); }
+.spot-dot--manana { background: var(--azul); }
+.spot-dot--tarde {
+  background: var(--lila);
+  color: var(--negro);
+  text-shadow: none;
+}
+.spot-dot--ocupado { background: var(--rojo); }
+
+.spot-dot.is-selected {
+  transform: scale(1.2);
+  box-shadow: 0 0 0 3px var(--blanco), 0 0 0 5px var(--verde);
+}
+
+.spot-dot.is-mine {
+  box-shadow: 0 0 0 3px var(--blanco), 0 0 0 5px var(--gris5);
+}
+
+.spot-tooltip {
+  padding: 5px 8px;
+  border: 0;
+  border-radius: 0;
+  background: var(--blanco);
+  color: var(--negro);
+  font-size: 11px;
+  font-weight: 500;
+  box-shadow: 0 3px 14px rgba(4, 4, 6, 0.16);
+}
+
+.spot-tooltip::before {
+  display: none;
+}
+
+/* ── Panel móvil ───────────────────────────────────────────────────────── */
+
+.panel-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 900;
+  background: rgba(4, 4, 6, 0.35);
+}
+
+.panel-backdrop[hidden] {
+  display: none;
+}
+
+.panel-open {
+  overflow: hidden;
+}
+
+@media (max-width: 920px) {
+  .mercado-page {
+    padding: var(--space-4) var(--space-4) var(--space-16);
+  }
+
+  .mercado-title {
+    font-size: 52px;
+  }
+
+  .mercado-layout {
+    grid-template-columns: 1fr;
+    gap: var(--space-4);
+  }
+
+  .map {
+    height: 360px;
+    min-height: 300px;
+  }
+
+  .side {
+    border-left: 0;
+    padding-left: 0;
+  }
+
+  .side-block {
+    padding: var(--space-4) 0;
+  }
+
+  .table-panel {
+    display: none;
+  }
+
+  .table-panel.is-open {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 1000;
+    display: block;
+    max-height: 82dvh;
+    overflow-y: auto;
+    padding: var(--space-5) var(--space-4) calc(var(--space-6) + env(safe-area-inset-bottom));
+    background: var(--blanco);
+    box-shadow: 0 -12px 40px rgba(4, 4, 6, 0.18);
+  }
+
+  .panel-close {
+    display: grid;
+    place-items: center;
+  }
+
+  .panel-handle {
+    display: block;
+  }
+
+  .panel-footer {
+    display: block;
+    position: sticky;
+    bottom: calc(-1 * env(safe-area-inset-bottom));
+    padding-top: var(--space-3);
+    padding-bottom: env(safe-area-inset-bottom);
+    background: var(--blanco);
+  }
+
+  .reservations-list {
+    grid-template-columns: 1fr;
+  }
+
+  .avatar--large {
+    width: 72px;
+    height: 72px;
+    font-size: 28px;
+  }
+}
+
+@media (max-width: 520px) {
+  .mercado-title {
+    font-size: 44px;
+  }
+
+  .map-legend {
+    font-size: 10px;
+  }
+
+  .reservation {
+    align-items: flex-start;
+  }
+}

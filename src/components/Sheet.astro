@@ -1,0 +1,106 @@
+---
+interface Props {
+  id: string;
+  title: string;
+  class?: string;
+}
+
+const { id, title, class: className } = Astro.props;
+const tituloId = `${id}-titulo`;
+---
+
+<div class:list={["sheet", className]} id={id} data-sheet hidden>
+  <div class="sheet-backdrop" data-sheet-close></div>
+  <div
+    class="sheet-panel"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby={tituloId}
+  >
+    <header class="sheet-header">
+      <h2 id={tituloId}>{title}</h2>
+      <button class="sheet-close" type="button" data-sheet-close aria-label="Cerrar">
+        ×
+      </button>
+    </header>
+    <div class="sheet-body">
+      <slot />
+    </div>
+  </div>
+</div>
+
+<script>
+  interface SheetWindow extends Window {
+    AEDMSheet?: {
+      open: (id: string) => void;
+      close: (id: string) => void;
+    };
+  }
+
+  const win = window as SheetWindow;
+  let ultimoFoco: HTMLElement | null = null;
+
+  function abrir(id: string): void {
+    const sheet = document.getElementById(id);
+    if (!sheet || !(sheet instanceof HTMLElement)) return;
+    ultimoFoco =
+      document.activeElement instanceof HTMLElement ? document.activeElement : null;
+    sheet.hidden = false;
+    document.body.classList.add("sheet-open");
+    sheet.querySelector<HTMLElement>(".sheet-close")?.focus();
+  }
+
+  function cerrar(id: string): void {
+    const sheet = document.getElementById(id);
+    if (!sheet || !(sheet instanceof HTMLElement)) return;
+    sheet.hidden = true;
+    if (!document.querySelector(".sheet:not([hidden])")) {
+      document.body.classList.remove("sheet-open");
+    }
+    ultimoFoco?.focus();
+    ultimoFoco = null;
+  }
+
+  function hojaAbierta(): HTMLElement | null {
+    const abiertas = document.querySelectorAll<HTMLElement>(".sheet:not([hidden])");
+    return abiertas.length ? abiertas[abiertas.length - 1] : null;
+  }
+
+  document.addEventListener("click", (event) => {
+    const target = event.target;
+    if (!(target instanceof Element)) return;
+
+    const abre = target.closest<HTMLElement>("[data-sheet-open]");
+    if (abre) {
+      const id = abre.dataset.sheetOpen;
+      if (id) abrir(id);
+      return;
+    }
+
+    if (target.closest("[data-sheet-close]")) {
+      const sheet = target.closest<HTMLElement>(".sheet");
+      if (sheet?.id) cerrar(sheet.id);
+    }
+  });
+
+  document.addEventListener("keydown", (event) => {
+    if (event.key !== "Escape") return;
+    const sheet = hojaAbierta();
+    if (sheet?.id) {
+      event.preventDefault();
+      cerrar(sheet.id);
+    }
+  });
+
+  win.AEDMSheet = { open: abrir, close: cerrar };
+</script>
+
+<style>
+  .sheet[hidden] {
+    display: none;
+  }
+
+  .sheet-open {
+    overflow: hidden;
+  }
+</style>

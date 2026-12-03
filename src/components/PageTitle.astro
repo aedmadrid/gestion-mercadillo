@@ -1,0 +1,41 @@
+---
+interface Props {
+  title: string;
+  id?: string;
+  class?: string;
+}
+
+const { title, id, class: className } = Astro.props;
+---
+
+<header class:list={["page-title-row", className]}>
+  <h1 class="page-title" id={id}>{title}</h1>
+  <div class="page-title-actions">
+    <slot />
+  </div>
+</header>
+
+<style>
+  .page-title-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-3) var(--space-5);
+  }
+
+  .page-title-row .page-title {
+    margin-bottom: 0;
+  }
+
+  .page-title-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-2);
+  }
+
+  .page-title-actions:empty {
+    display: none;
+  }
+</style>

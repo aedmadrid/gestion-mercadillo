@@ -1,0 +1,14 @@
+---
+type Tono = "verde" | "azul" | "lila" | "rojo" | "gris";
+
+interface Props {
+  tono?: Tono;
+  class?: string;
+}
+
+const { tono = "verde", class: className } = Astro.props;
+---
+
+<span class:list={["badge", `badge-${tono}`, className]}>
+  <slot />
+</span>

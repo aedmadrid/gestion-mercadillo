@@ -1,0 +1,45 @@
+---
+type Variante = "primario" | "secundario" | "fantasma";
+
+interface Props {
+  variante?: Variante;
+  href?: string;
+  type?: "button" | "submit" | "reset";
+  disabled?: boolean;
+  class?: string;
+  bloque?: boolean;
+  [key: string]: unknown;
+}
+
+const {
+  variante = "primario",
+  href,
+  type = "button",
+  disabled = false,
+  class: className,
+  bloque = false,
+  ...rest
+} = Astro.props;
+
+const base =
+  variante === "secundario"
+    ? "btn btn-outline"
+    : variante === "fantasma"
+      ? "btn btn-ghost"
+      : "btn btn-primary";
+const classes = [base, bloque ? "btn-bloque" : "", className]
+  .filter(Boolean)
+  .join(" ");
+---
+
+{
+  href ? (
+    <a class={classes} href={href} {...rest}>
+      <slot />
+    </a>
+  ) : (
+    <button class={classes} type={type} disabled={disabled} {...rest}>
+      <slot />
+    </button>
+  )
+}
